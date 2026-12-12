@@ -48,20 +48,14 @@ export default function DeveloperPage() {
   const mailto = `mailto:${destination}?subject=${encodeURIComponent('Website inquiry for Adam Adkins')}`;
 
   return <section className="developer-page" aria-labelledby="developer-title">
-    <div className="developer-glow" aria-hidden="true" />
     <div className="developer-shell">
-      <a className="developer-back" href="/">← BACK TO CHASING 606</a>
+      <a className="developer-back" href="/">BACK TO CHASING 606</a>
       <div className="developer-card">
-        <div className="developer-card-top">
-          <p className="developer-kicker"><span className="developer-kicker-dot" /> BEHIND THE BUILD</p>
-          <span className="developer-edition">DESIGN / DEVELOPMENT</span>
-        </div>
         <div className="developer-contact-grid">
           <div className="developer-contact-intro">
             <div className="developer-profile-header">
               <div className="developer-profile-copy">
-                <p className="developer-overline">MEET THE DEVELOPER</p>
-                <h1 id="developer-title">Adam<br/><em>Adkins.</em></h1>
+                <h1 id="developer-title">Adam<br/>Adkins</h1>
                 <p className="developer-role">WEBSITE DESIGNER &amp; DEVELOPER</p>
               </div>
               <div className="developer-portrait-frame">
@@ -83,11 +77,10 @@ export default function DeveloperPage() {
           <div className="developer-contact-panel">
             {status === 'sent' ? <div className="developer-form-success" role="status">
               <span className="developer-success-icon" aria-hidden="true">✓</span>
-              <h2>Message submitted.</h2>
+              <h2>Message sent</h2>
               <p>Thanks for the message. The first submission may need email activation before it can be delivered.</p>
-              <button type="button" onClick={() => setStatus('idle')}>SEND ANOTHER MESSAGE →</button>
+              <button type="button" onClick={() => setStatus('idle')}>SEND ANOTHER MESSAGE</button>
             </div> : <form className="developer-contact-form" onSubmit={send}>
-              <p className="developer-form-kicker">LET'S CONNECT</p>
               <h2>What do you need help with?</h2>
               <div className="developer-form-two">
                 <label>Your name<input name="name" autoComplete="name" required maxLength={100} value={name} onChange={e=>setName(e.target.value)} placeholder="Your name" /></label>
@@ -101,16 +94,15 @@ export default function DeveloperPage() {
                   <option>Something else</option>
                 </select>
               </label>
-              <label>Your message<textarea name="message" rows={6} required minLength={10} maxLength={4000} value={message} onChange={e=>setMessage(e.target.value)} placeholder="Tell me a little about what you have in mind..." /></label>
+              <label>Your message<textarea name="message" rows={6} required minLength={10} maxLength={4000} value={message} onChange={e=>setMessage(e.target.value)} placeholder="What you're working on" /></label>
               <div className="developer-honey" aria-hidden="true"><label>Leave this blank<input tabIndex={-1} autoComplete="off" value={honeypot} onChange={e=>setHoneypot(e.target.value)} /></label></div>
               {error && <p role="alert" className="developer-form-error">{error} <a href={mailto}>Email me instead</a>.</p>}
-              <button className="developer-send" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'SENDING…' : 'SEND MESSAGE'} <span aria-hidden="true">↗</span></button>
+              <button className="developer-send" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'SENDING' : 'SEND MESSAGE'}</button>
               <p className="developer-form-note">Messages are sent to Adam using FormSubmit, a third-party form service. By sending a message, you agree to share the details you enter for a reply. No account is needed.</p>
             </form>}
           </div>
         </div>
       </div>
-      <p className="developer-footnote">You found my contact page.</p>
     </div>
   </section>;
 }

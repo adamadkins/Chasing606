@@ -108,7 +108,6 @@ export default function Cart({ open, onClose, cart, products, commerce, onOpenCh
     >
       <div className="cart-header">
         <div className="cart-header-title">
-          <span className="cart-badge-dot" />
           <h2 id="cart-title">YOUR BAG</h2>
           <span className="cart-count">({cart.items.reduce((sum, item) => sum + item.quantity, 0)})</span>
         </div>
@@ -186,19 +185,11 @@ export default function Cart({ open, onClose, cart, products, commerce, onOpenCh
               className="button story-watch cart-checkout-cta"
               onClick={proceed}
             >
-              PROCEED TO SECURE CHECKOUT ➔
+              CHECK OUT
             </button>
 
-            <div className="cart-trust-badges">
-              <span>🔒 100% On-Site Checkout</span>
-              <span>•</span>
-              <span>256-Bit SSL Encrypted</span>
-              <span>•</span>
-              <span>Fast Tracked Shipping</span>
-            </div>
-
             <button type="button" className="cart-continue-link" onClick={onClose}>
-              ← Continue shopping
+              Keep shopping
             </button>
           </div>
         </>
@@ -208,9 +199,9 @@ export default function Cart({ open, onClose, cart, products, commerce, onOpenCh
             <Icon name="bag" />
           </div>
           <h3>Your bag is empty</h3>
-          <p>Out here, you only carry what matters. Explore the official Chasing 606 collection and gear up for the season.</p>
+          <p>Pick something from the merch page and it will show up here.</p>
           <a className="button story-watch" href="/merch" onClick={onClose}>
-            EXPLORE THE GEAR <Icon />
+            SHOP MERCH
           </a>
         </div>
       )}

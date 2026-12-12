@@ -5,7 +5,7 @@ const mail = <a href={`mailto:${email}`}>{email}</a>;
 
 const pages = {
   '/privacy': {
-    title:'Privacy policy', eyebrow:'YOUR PRIVACY MATTERS',
+    title:'Privacy policy',
     intro:'How Chasing 606 handles information when you browse, contact us, or shop.',
     sections:[
       ['Who operates this website', <>Chasing 606 operates this website. For privacy questions, contact {mail}.</>],
@@ -19,7 +19,7 @@ const pages = {
     ]
   },
   '/terms': {
-    title:'Terms of use', eyebrow:'SITE INFORMATION',
+    title:'Terms of use',
     intro:'Terms for browsing Chasing 606 content and using links to our merchandise store.',
     sections:[
       ['Using this website', <>You may browse this website for personal, lawful use. Do not attempt to interfere with its operation, misuse its content, or gain unauthorized access.</>],
@@ -32,13 +32,13 @@ const pages = {
     ]
   },
   '/shipping-returns': {
-    title:'Shipping & returns', eyebrow:'MERCHANDISE SUPPORT',
+    title:'Shipping & returns',
     intro:'What to expect when ordering official Chasing 606 merchandise.',
     sections:[
-      ['Who fulfills your order?', <>Payment is handled by Stripe's hosted checkout, and Printful makes and ships your order. Shipping is currently a flat fee within the US, and applicable taxes are calculated at checkout. Product availability and delivery estimates are presented at checkout. Your order confirmation is the best source for order-specific information.</>],
+      ['Who makes and ships your order', <>Payment is handled by Stripe's hosted checkout, and Printful makes and ships your order. Shipping is currently a flat fee within the US, and applicable taxes are calculated at checkout. Product availability and delivery estimates are presented at checkout. Your order confirmation is the best source for order-specific information.</>],
       ['Shipping timing', <>Many items are produced on demand, so making an item may take additional time before it ships. Delivery timing varies by product and destination. The estimate shown during checkout and the tracking details in your order confirmation take precedence.</>],
       ['Returns, refunds, and exchanges', <>Eligibility depends on the item, order circumstances, Printful's and our policies, and applicable consumer law. Do not send merchandise back without return instructions. If an item arrives damaged, incorrect, or defective, use the support options in your order confirmation as soon as possible.</>],
-      ['Need order help?', <>For fulfillment, shipping, tracking, returns, or refunds, start with the order confirmation email and the support channel it provides. You can also email {mail} with the product name and order number, and we'll help direct your inquiry. Never email payment-card details.</>],
+      ['Order help', <>For fulfillment, shipping, tracking, returns, or refunds, start with the order confirmation email and the support channel it provides. You can also email {mail} with the product name and order number, and we'll help direct your inquiry. Never email payment-card details.</>],
       ['Consumer rights', <>Nothing on this page removes cancellation, withdrawal, warranty, or refund rights that apply under the laws of your location or the governing terms of our payment and fulfillment providers.</>]
     ]
   }
@@ -50,8 +50,7 @@ export default function LegalPage({ path }) {
   return <section className="legal-page page-shell">
     <div className="legal-page-inner">
       <div className="legal-page-heading">
-        <p className="eyebrow">{page.eyebrow}</p>
-        <h1>{page.title}.</h1>
+        <h1>{page.title}</h1>
         <p>{page.intro}</p>
         <span className="legal-updated">Last updated: October 16, 2026</span>
       </div>

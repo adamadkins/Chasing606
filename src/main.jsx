@@ -75,7 +75,6 @@ function ProductArt({ product }) {
           <text x="160" y={product.type === 'hat' ? 140 : 148} fill="#eee9da" textAnchor="middle" fontSize="5" letterSpacing="2">CHASING 606</text>
         </g>
       </svg>
-      <span className="concept">OFFICIAL 606 GEAR</span>
     </div>
   );
 }
@@ -90,9 +89,8 @@ function ProductTile({ product, onOpen }) {
     <div className="merch-product-tile">
       <button className="product" type="button" onClick={() => onOpen(product)}>
         <div className="art-wrap">
-          <span className="product-badge">{product.available ? 'IN STOCK' : 'COMING SOON'}</span>
+          {!product.available && <span className="product-badge">OUT OF STOCK</span>}
           <ProductArt product={{...product, image}} />
-          <span className="product-arrow"><Icon /></span>
         </div>
         <div className="product-details"><h3>{product.name}</h3><span>{money(product.price, product.currencyCode)}</span></div>
       </button>
@@ -168,9 +166,9 @@ function App() {
       : isMerch
       ? 'Merch | Chasing 606'
       : isContact
-      ? 'Contact us | Chasing 606'
+      ? 'Contact | Chasing 606'
       : isAbout
-      ? 'Our Story | Chasing 606'
+      ? 'About | Chasing 606'
       : 'Chasing 606 | Kentucky Hunting Videos & Gear';
   }, [isMerch, isContact, isAbout, isLegal, isDeveloper, currentPath]);
 
@@ -240,13 +238,10 @@ function App() {
         {isHome && (
           <section className="hero">
             <div className="hero-content">
-              <p className="eyebrow">
-                <span /> OUT HERE IS WHERE WE BELONG
-              </p>
               <h1>
-                From the heart
+                Hunting in
                 <br />
-                of <em>606.</em>
+                eastern Kentucky
               </h1>
               <p className="hero-mission">
                 We're after mature bucks in the hills and woodlots of eastern Kentucky. Follow our hunts, scouting, and time in the woods.
@@ -254,15 +249,12 @@ function App() {
               <p className="hero-scripture">Proverbs 12:27</p>
               <div className="hero-actions">
                 <a className="button cream" href="/merch">
-                  EXPLORE THE GEAR <span><Icon /></span>
+                  SHOP MERCH
                 </a>
                 <a className="watch" href="#watch">
-                  <span className="play"><Icon name="play" /></span> WATCH THE LATEST
+                  <span className="play"><Icon name="play" /></span> WATCH THE LATEST VIDEO
                 </a>
               </div>
-            </div>
-            <div className="hero-bottom">
-              <span>GUIDED BY SIGN / SILENCE / HEAVY ANTLERS</span>
             </div>
           </section>
         )}
@@ -272,19 +264,17 @@ function App() {
             {orderPlaced && <p className="order-thanks" role="status">Thank you! Your order is in. A receipt is on its way to your email.<button type="button" aria-label="Dismiss" onClick={() => setOrderPlaced(false)}>×</button></p>}
             <div className="section-top">
               <div>
-                <p className="eyebrow">CHASING 606 GEAR</p>
-                {isMerch ? <h1>The 606 collection.</h1> : <h2>The 606 collection.</h2>}
+                {isMerch ? <h1>Merch</h1> : <h2>Merch</h2>}
               </div>
               <p>
-                Shirts, hats, and other Chasing 606 gear.<br />
-                Good for the woods or wherever the day takes you.
+                Shirts, hats, and other Chasing 606 gear.
               </p>
             </div>
 
             {isMerch && (
               <div className="catalog-controls">
                 <label>
-                  Find your gear
+                  Search
                   <input
                     type="search"
                     value={search}
@@ -305,7 +295,7 @@ function App() {
 
             {isMerch && <button type="button" className="mobile-filter-toggle" aria-expanded={mobileFiltersOpen} aria-controls="merch-filter-panel" onClick={() => setMobileFiltersOpen(open => !open)}><span>Filters{[filter !== 'All gear', colorFilter, sizeFilter, stockOnly, priceLimit].filter(Boolean).length ? ` · ${[filter !== 'All gear', colorFilter, sizeFilter, stockOnly, priceLimit].filter(Boolean).length} active` : ''}</span><span className="mobile-filter-icon" aria-hidden="true"><span /><span /><span /></span></button>}
             <div className={isMerch ? 'merch-layout' : 'merch-layout-home'}>{isMerch && <aside id="merch-filter-panel" className={`merch-sidebar ${mobileFiltersOpen ? 'mobile-open' : ''}`} aria-label="Shop filters">
-              <h3>FILTER THE COLLECTION</h3>
+              <h3>Filter</h3>
               <label>Category<select value={filter} onChange={e => setFilter(e.target.value)}><option>All gear</option>{availableCollections.map(c => <option key={c}>{c}</option>)}</select></label>
               <label>Color<select value={colorFilter} onChange={e => setColorFilter(e.target.value)}><option value="">All colors</option>{availableColors.map(c => <option key={c}>{c}</option>)}</select></label>
               <label>Size<select value={sizeFilter} onChange={e => setSizeFilter(e.target.value)}><option value="">All sizes</option>{availableSizes.map(sz => <option key={sz}>{sz}</option>)}</select></label>
@@ -330,9 +320,9 @@ function App() {
             </div>
 
             {loading ? (
-              <p role="status">Loading the collection…</p>
+              <p role="status">Loading merch</p>
             ) : error ? (
-              <p role="alert">We couldn’t load the collection. Please refresh to try again.</p>
+              <p role="alert">The merch didn’t load. Refresh the page to try again.</p>
             ) : (
               <ProductGrid
                 animationKey={`${filter}:${colorFilter}:${sizeFilter}:${stockOnly}:${priceLimit}:${search}:${sort}:${displayedProducts.map(p => p.id).join(',')}`}
@@ -341,7 +331,7 @@ function App() {
             )}
 
             {!loading && !error && products.length === 0 && (
-              <p className="empty-catalog">The collection is coming soon. Check back for new gear.</p>
+              <p className="empty-catalog">No merch yet. Check back soon.</p>
             )}
 
             {!error && products.length > 0 && visibleProducts.length === 0 && (
@@ -363,7 +353,7 @@ function App() {
             {isHome && (
               <div className="collection-link">
                 <a href="/merch" className="button story-watch">
-                  VIEW ALL MERCH <Icon />
+                  SEE ALL MERCH
                 </a>
               </div>
             )}
@@ -384,13 +374,13 @@ function App() {
             <a href="/" className="footer-logo-link" aria-label="Chasing 606 home">
               <Brand small />
             </a>
-            <p className="footer-tagline">Hunting. Patience. Chasing what matters.</p>
+            <p className="footer-tagline">Hunting videos and merch from eastern Kentucky.</p>
           </div>
           <div className="footer-nav" role="navigation" aria-label="Footer navigation">
             <div className="footer-link-group">
-              <h2>Explore</h2>
+              <h2>Pages</h2>
               <a href="/merch">Merch</a>
-              <a href="/about">Our story</a>
+              <a href="/about">About</a>
               <a href="/contact">Contact</a>
             </div>
             <div className="footer-link-group">

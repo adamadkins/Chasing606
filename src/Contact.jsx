@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Icon from './Icon';
 import SocialLinks from './SocialLinks';
 
 const contactEmail = 'chasingbucks606@gmail.com';
@@ -52,17 +51,16 @@ export default function Contact() {
   return (
     <section className="contact-page page-shell">
       <div className="page-heading">
-        <p className="eyebrow">LET’S TALK</p>
-        <h1>Contact us.</h1>
+        <h1>Contact</h1>
         <p>Questions about merch, our videos, or working together? Send us a message.</p>
       </div>
       <div className="contact-grid">
         <div className="contact-info">
-          <h2>Get in touch.</h2>
-          <a className="contact-email" href={`mailto:${contactEmail}`}>{contactEmail} <Icon /></a>
+          <h2>Email</h2>
+          <a className="contact-email" href={`mailto:${contactEmail}`}>{contactEmail}</a>
           <p>For merchandise questions, include the item name and any order number so we can help.</p>
           <div className="contact-note">
-            <p className="eyebrow">COME ALONG FOR THE HUNT</p>
+            <p className="eyebrow">FOLLOW US</p>
             <SocialLinks />
           </div>
         </div>
@@ -70,16 +68,15 @@ export default function Contact() {
           {status === 'sent' ? (
             <div className="contact-form-success" role="status">
               <span className="contact-form-success-icon" aria-hidden="true">✓</span>
-              <h2>Message submitted.</h2>
+              <h2>Message sent</h2>
               <p>Thanks for the message. We'll reply as soon as we can.</p>
               <button type="button" className="button story-watch" onClick={() => setStatus('idle')}>
-                SEND ANOTHER MESSAGE <Icon />
+                SEND ANOTHER MESSAGE
               </button>
             </div>
           ) : (
             <form className="contact-form" onSubmit={submit}>
-              <p className="contact-form-eyebrow">SEND US A MESSAGE</p>
-              <h2>Send us a message.</h2>
+              <h2>Send a message</h2>
               <div className="contact-form-two">
                 <label>Your name
                   <input name="name" type="text" autoComplete="name" placeholder="Your name" required maxLength={100} value={name} onChange={e => setName(e.target.value)} />
@@ -97,12 +94,12 @@ export default function Contact() {
                 </select>
               </label>
               <label>Your message
-                <textarea name="message" rows={6} minLength={10} maxLength={4000} placeholder="Tell us what's on your mind..." value={message} onChange={e => setMessage(e.target.value)} required />
+                <textarea name="message" rows={6} minLength={10} maxLength={4000} placeholder="Your question, idea, or story" value={message} onChange={e => setMessage(e.target.value)} required />
               </label>
               <div className="contact-form-honeypot" aria-hidden="true"><label>Leave this blank<input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} /></label></div>
               {error && <p className="contact-form-error" role="alert">{error} <a href={`mailto:${contactEmail}`}>Email us instead</a>.</p>}
               <button className="button story-watch" type="submit" disabled={status === 'sending'}>
-                {status === 'sending' ? 'SENDING…' : 'SEND MESSAGE'} <Icon />
+                {status === 'sending' ? 'SENDING' : 'SEND MESSAGE'}
               </button>
               <p className="form-help">Messages are delivered through FormSubmit, a third-party form service. You can also email us directly at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Please don’t include payment details.</p>
             </form>

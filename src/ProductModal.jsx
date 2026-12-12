@@ -390,11 +390,11 @@ export default function ProductModal({ product, onClose, onAddToCart, commerce, 
                 onClick={handleAdd}
               >
                 {addedNotice ? (
-                  <span>✓ ADDED TO CART</span>
+                  <span>ADDED TO BAG</span>
                 ) : !isAvailable ? (
                   <span>OUT OF STOCK</span>
                 ) : (
-                  <span>{isSpring ? 'CONTINUE TO SPRING' : 'ADD TO CART'}</span>
+                  <span>{isSpring ? 'CONTINUE TO SPRING' : 'ADD TO BAG'}</span>
                 )}
               </button>
             </div>
@@ -410,21 +410,14 @@ export default function ProductModal({ product, onClose, onAddToCart, commerce, 
               </button>
             </div>}
 
-            {/* Feature Highlights */}
             {product.details && (
               <div className="modal-specs-list">
-                <h4>PRODUCT DETAILS & QUALITY GUARANTEE</h4>
+                <h4>DETAILS</h4>
                 <ul>
                   {product.details.map((detail, i) => (
-                    <li key={i}>
-                      <span className="spec-check">✓</span>
-                      <span>{detail}</span>
-                    </li>
+                    <li key={i}>{detail}</li>
                   ))}
-                  <li>
-                    <span className="spec-check">✓</span>
-                    <span>Secure checkout powered by {isSpring ? 'Spring' : 'Stripe'}</span>
-                  </li>
+                  <li>You pay through {isSpring ? 'Spring' : 'Stripe'}.</li>
                 </ul>
               </div>
             )}
